@@ -57,16 +57,20 @@ cd "$PROJECT_DIR/backend"
 
 npm install
 
-# Create .env from template if it doesn't exist
+# Create .env if it doesn't exist (use placeholder values for security)
+# Real credentials should be set manually on the server after cloning
 if [ ! -f .env ]; then
-    echo "  → Creating .env file (EDIT THIS AFTER SCRIPT RUNS)..."
-    cat > .env <<EOF
+    echo "  → Creating .env template (you MUST edit this with real values)..."
+    cat > .env <<'EOF'
 PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@cluster.dk7f6dy.mongodb.net/?retryWrites=true&w=majority
-JWT_SECRET=change_this_to_a_random_secret_string
+MONGO_URI=YOUR_MONGODB_CONNECTION_STRING_HERE
+JWT_SECRET=YOUR_JWT_SECRET_HERE
 NODE_ENV=production
 EOF
     echo "  ⚠  .env created with placeholder values – update it before restarting backend!"
+    echo "     Run: nano /var/www/smart-parking/backend/.env"
+else
+    echo "  ✅  .env already exists, keeping existing values."
 fi
 
 # Kill anything already running on port 5000 (fixes EADDRINUSE)

@@ -23,13 +23,16 @@ connectDB();
 
 // Middleware
 app.use(helmet());
+// Allow all origins in production (Nginx serves frontend from same IP)
+// In development, restrict to localhost
+const allowedOrigins = process.env.NODE_ENV === 'production'
+  ? true  // allow all origins; Nginx reverse proxy handles security
+  : ["http://localhost:3000", "http://localhost:3001"];
+
 app.use(
   cors({
-    origin: [
-      "http://localhost:3000",
-      "http://localhost:3001"
-    ],
-    methods: ["GET", "POST", "PUT", "DELETE"],
+    origin: allowedOrigins,
+    methods: ["GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"],
     credentials: true
   })
 );
